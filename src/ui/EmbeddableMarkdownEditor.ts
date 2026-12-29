@@ -69,6 +69,7 @@ interface PrivateApp {
         };
     };
     workspace: { activeEditor: unknown };
+    nativeChrome: { canShowSuggestions(): boolean } | null;
 }
 
 interface WidgetEditorView {
@@ -344,6 +345,7 @@ function createEmbeddableMarkdownEditorClass(app: App) {
         initial_value: string;
         scope: Scope;
         private readonly removeSetActiveLeafPatch: () => void;
+        private readonly removeNativeSuggestionsPatch: () => void;
 
         /**
          * Construct the editor
@@ -390,6 +392,16 @@ function createEmbeddableMarkdownEditorClass(app: App) {
                         if (!this.activeCM.hasFocus) oldMethod.call(this.app.workspace, leaf, params);
                     },
             });
+
+            // On mobile, Obsidian can show editor suggestions in a native list tied to the mobile toolbar,
+            // which the modal hides. While the editor is focused, use the popover suggestions instead.
+            const { nativeChrome } = privateApp(this.app);
+            this.removeNativeSuggestionsPatch = nativeChrome
+                ? around(nativeChrome, {
+                      canShowSuggestions: (oldMethod: () => boolean) => () =>
+                          !this.activeCM.hasFocus && oldMethod.call(nativeChrome),
+                  })
+                : () => {};
 
             // When the editor loses focus, always remove its key scope, so that keys go to
             // the scope underneath again, such as the modal's, and execute onBlur
@@ -450,6 +462,7 @@ function createEmbeddableMarkdownEditorClass(app: App) {
         destroy(): void {
             // Remove the patch here: unload() would not remove it, as the editor is never loaded as a Component
             this.removeSetActiveLeafPatch();
+            this.removeNativeSuggestionsPatch();
             if (this._loaded) this.unload();
             this.app.keymap.popScope(this.scope);
             this.app.workspace.activeEditor = null;
