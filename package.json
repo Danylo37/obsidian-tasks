@@ -1,10 +1,10 @@
 {
   "name": "obsidian-tasks",
-  "version": "8.7.0",
+  "version": "8.8.1",
   "description": "Task management for the Obsidian knowledge base",
   "main": "main.js",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24.24.0"
   },
   "scripts": {
     "dev": "node esbuild.config.mjs",
@@ -63,7 +63,7 @@
     "jest-sorted": "^1.0.15",
     "jsdom": "^30.0.1",
     "madge-ts6": "^8.1.0",
-    "markdownlint-cli2": "^0.22.1",
+    "markdownlint-cli2": "^0.25.0",
     "moment": "^2.31.0",
     "obsidian": "1.13.1",
     "obsidian-typings": "^2.11.1",
@@ -78,7 +78,7 @@
     "typedoc-umlclass": "^0.10.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.1",
-    "vite": "^8.3.3",
+    "vite": "^8.3.7",
     "vitest": "^5.0.3"
   },
   "dependencies": {
@@ -87,7 +87,7 @@
     "chrono-node": "2.3.9",
     "eventemitter2": "^6.4.5",
     "flatpickr": "^4.6.13",
-    "i18next": "^24.2.1",
+    "i18next": "^26.3.4",
     "monkey-around": "^3.0.0",
     "mustache": "^4.2.0",
     "mustache-validator": "^0.2.0",

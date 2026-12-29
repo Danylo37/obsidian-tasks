@@ -88,7 +88,7 @@ You can **link to other notes**, **add tags** and **add formatting** in the Desc
 Some items in the right-click menu do not suit a single-line description, such as **Insert** > **Table**: their line breaks are replaced by spaces. Commands that other plugins add to that menu may not work in the Description.
 
 > [!released]
-> Linking, tagging and formatting with auto-complete in the Description were introduced in Tasks X.Y.Z.
+> Linking, tagging and formatting with auto-complete in the Description were introduced in Tasks 8.8.0.
 
 ### Priority
 
@@ -121,6 +121,11 @@ There is a lot of flexibility here. For example:
 - You can type in exact dates, such as `2022-11-28`.
 - You can also enter parts of dates, such as `6 oct`.
 - You can enter relative dates, such as `today`, `tomorrow`, `Saturday`, `10 days`, `2 weeks`.
+
+When a numeric date is ambiguous, Tasks uses the day and month order of your Obsidian language setting.
+This format follows the language selected in Obsidian's **Settings → General → Language**.
+For example, `05/11/2026` means 5 November in English (GB) and May 11 in English.
+Use `YYYY-MM-DD` to enter the same date in any locale. Tasks saves dates in this format in your notes.
 
 Note that relative dates will be always interpreted as being in the future, because that is usually what you want. You can change this behavior by unchecking "Only future dates" if you want to enter an overdue task or experiment with the way how relative dates in the past would be interpreted in queries.
 
