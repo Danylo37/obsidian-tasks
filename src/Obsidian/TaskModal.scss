@@ -54,3 +54,11 @@
         padding-bottom: var(--tasks-keyboard-space-allowance);
     }
 }
+
+// On Android, Obsidian reports the keyboard's real height in '--keyboard-height', and sets it back to 0
+// when the keyboard is hidden while a field keeps focus. Use it, so the buttons are not left mid-screen.
+.is-android.is-mobile .tasks-edit-modal-container:has(input[type='text']:focus, [contenteditable='true']:focus) {
+    .modal-content {
+        padding-bottom: var(--keyboard-height, var(--tasks-keyboard-space-allowance));
+    }
+}
