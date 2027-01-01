@@ -96,9 +96,10 @@
         margin-left: .5em;
     }
 
-    // Android draws the date picker's calendar icon over its 'mm/dd/yyyy' text unless there is room for it
-    .is-mobile & .tasks-modal-date-editor-picker {
-        padding-inline-start: calc(var(--size-4-2) + 1.25em);
+    // Obsidian moves the date picker's calendar icon to the left on all platforms,
+    // but only makes room for it on desktop, so on Android it covers 'mm/dd/yyyy'
+    .is-android & .tasks-modal-date-editor-picker {
+        padding-left: var(--size-4-6);
     }
 
     .tasks-modal-parsed-date {
