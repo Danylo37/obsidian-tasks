@@ -46,7 +46,7 @@ furnished to do so, subject to the following conditions:
  * unless that code is harmful.
  */
 
-import { Scope } from 'obsidian';
+import { Platform, Scope } from 'obsidian';
 import type { App, Component, Editor, TFile, WorkspaceLeaf } from 'obsidian';
 
 import { EditorSelection, EditorState, Prec } from '@codemirror/state';
@@ -393,15 +393,16 @@ function createEmbeddableMarkdownEditorClass(app: App) {
                     },
             });
 
-            // On mobile, Obsidian can show editor suggestions in a native list tied to the mobile toolbar,
-            // which the modal hides. While the editor is focused, use the popover suggestions instead.
+            // On Android, Obsidian only shows its native suggestion list while the mobile toolbar is visible,
+            // and the modal hides the toolbar. While the editor is focused, use the popover suggestions instead.
             const { nativeChrome } = privateApp(this.app);
-            this.removeNativeSuggestionsPatch = nativeChrome
-                ? around(nativeChrome, {
-                      canShowSuggestions: (oldMethod: () => boolean) => () =>
-                          !this.activeCM.hasFocus && oldMethod.call(nativeChrome),
-                  })
-                : () => {};
+            this.removeNativeSuggestionsPatch =
+                nativeChrome && Platform.isAndroidApp
+                    ? around(nativeChrome, {
+                          canShowSuggestions: (oldMethod: () => boolean) => () =>
+                              !this.activeCM.hasFocus && oldMethod.call(nativeChrome),
+                      })
+                    : () => {};
 
             // When the editor loses focus, always remove its key scope, so that keys go to
             // the scope underneath again, such as the modal's, and execute onBlur
